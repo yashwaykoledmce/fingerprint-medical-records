@@ -1,0 +1,601 @@
+.records-page {
+  padding: 40px;
+  background: #f5f7fa;
+  min-height: calc(100vh - 60px);
+}
+
+.records-header {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  max-width: 1400px;
+  margin: 0 auto 30px;
+}
+
+.records-header h1 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 28px;
+}
+
+.records-header p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+.records-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.patients-sidebar {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.patients-sidebar h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  padding: 10px 35px 10px 10px;
+  font-size: 14px;
+  border: 2px solid #ecf0f1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sidebar-search-input:focus {
+  border-color: #3498db;
+}
+
+.sidebar-search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #7f8c8d;
+  pointer-events: none;
+}
+
+.patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patient-item {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #ecf0f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.patient-item:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+.patient-item.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.patient-item-name {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.patient-item.active .patient-item-name {
+  color: white;
+}
+
+.patient-item-date {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.patient-item.active .patient-item-date {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.patient-item-content {
+  flex: 1;
+}
+
+.patient-delete-btn {
+  background: transparent;
+  border: none;
+  color: #e74c3c;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 5px;
+  transition: all 0.2s;
+  opacity: 0.7;
+}
+
+.patient-delete-btn:hover {
+  background: #ffe6e6;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.patient-item.active .patient-delete-btn {
+  color: white;
+}
+
+.patient-item.active .patient-delete-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.patient-details {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.detail-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.detail-section h2 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-section h2::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: #3498db;
+  border-radius: 2px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.detail-item label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.detail-item p {
+  margin: 0;
+  font-size: 15px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.blood-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #e74c3c;
+  color: white;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.medical-history {
+  display: grid;
+  gap: 20px;
+}
+
+.history-item label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.history-item ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #34495e;
+}
+
+.history-item li {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.history-item p {
+  margin: 0;
+  color: #95a5a6;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  color: #7f8c8d;
+  font-size: 16px;
+  text-align: center;
+}
+
+.no-records {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #7f8c8d;
+}
+
+.error-message {
+  background: #ffe6e6;
+  color: #e74c3c;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border-left: 4px solid #e74c3c;
+  max-width: 1400px;
+  margin: 0 auto 20px;
+}
+
+@media (max-width: 1024px) {
+  .records-content {
+    grid-template-columns: 1fr;
+  }
+
+  .patients-sidebar {
+    max-height: 300px;
+  }
+
+  .patient-details {
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .records-page {
+    padding: 20px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-details {
+    padding: 20px;
+  }
+
+  .detail-section h2 {
+    font-size: 18px;
+  }
+}
+
+.export-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ecf0f1;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.export-pdf-btn {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+}
+
+.export-pdf-btn:hover {
+  background: linear-gradient(135deg, #138496 0%, #1aa179 100%);
+  box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+  transform: translateY(-2px);
+}
+
+.delete-patient-btn {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.delete-patient-btn:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+  transform: translateY(-2px);
+}
+
+/* AI Features Styling */
+.ai-section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  border-left: 5px solid #17a2b8;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.ai-section h2 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Risk Assessment */
+.risk-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.risk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.risk-level-badge {
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.risk-score {
+  font-size: 32px;
+  font-weight: 800;
+  color: #2c3e50;
+}
+
+/* Risk Levels */
+.risk-low .risk-level-badge {
+  background: #d4edda;
+  color: #155724;
+}
+
+.risk-medium .risk-level-badge {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.risk-high .risk-level-badge {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.risk-critical .risk-level-badge {
+  background: #dc3545;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.risk-factors,
+.critical-issues,
+.risk-recommendations {
+  margin-top: 15px;
+}
+
+.risk-factors h4,
+.critical-issues h4,
+.risk-recommendations h4 {
+  font-size: 15px;
+  color: #495057;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.risk-factors ul,
+.critical-issues ul,
+.risk-recommendations ul {
+  margin: 0;
+  padding-left: 25px;
+  list-style: none;
+}
+
+.risk-factors li,
+.critical-issues li,
+.risk-recommendations li {
+  margin-bottom: 8px;
+  padding-left: 10px;
+  position: relative;
+  color: #495057;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.risk-factors li::before {
+  content: '•';
+  position: absolute;
+  left: -10px;
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.critical-issues li {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.critical-issues li::before {
+  content: '⚠';
+  position: absolute;
+  left: -15px;
+}
+
+.risk-recommendations li::before {
+  content: '✓';
+  position: absolute;
+  left: -10px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Drug Interactions */
+.interactions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.interaction-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px 20px;
+  border-left: 4px solid;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.severity-high {
+  border-left-color: #dc3545;
+  background: linear-gradient(90deg, #fff5f5 0%, white 100%);
+}
+
+.severity-moderate {
+  border-left-color: #ffc107;
+  background: linear-gradient(90deg, #fffbf0 0%, white 100%);
+}
+
+.interaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.severity-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-high .severity-badge {
+  background: #dc3545;
+  color: white;
+}
+
+.severity-moderate .severity-badge {
+  background: #ffc107;
+  color: #856404;
+}
+
+.drug-pair {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 15px;
+}
+
+.interaction-description {
+  margin: 0;
+  color: #495057;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Responsive AI Features */
+@media (max-width: 768px) {
+  .ai-section {
+    padding: 15px;
+  }
+
+  .risk-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .risk-score {
+    font-size: 24px;
+  }
+
+  .risk-level-badge {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
